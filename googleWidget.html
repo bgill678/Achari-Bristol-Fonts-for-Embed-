@@ -1,0 +1,494 @@
+<div id="achari-reviews-widget">
+  <style>
+    @font-face {
+      font-family: 'Retrokia';
+      src: url('https://github.com/bgill678/Achari-Bristol-Fonts-for-Embed-/raw/refs/heads/main/Big%20Text%20Font.ttf') format('truetype');
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Watertown Bold';
+      src: url('https://github.com/bgill678/Achari-Bristol-Fonts-for-Embed-/raw/refs/heads/main/Little%20Text%20Font.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    #achari-reviews-widget {
+      --bg-black: rgba(0, 0, 0, 0.55);
+      --card-black: rgba(0, 0, 0, 0.48);
+      --card-hover: rgba(0, 0, 0, 0.72);
+      --border-orange: #f27d24;
+      --border-orange-soft: rgba(242, 125, 36, 0.55);
+      --text-white: #ffffff;
+      --text-body: rgba(255, 255, 255, 0.94);
+      --text-muted: rgba(255, 255, 255, 0.76);
+      --star-color: #f27d24;
+      --scroll-speed: 44s;
+
+      --font-title: 'Retrokia', 'Trebuchet MS', sans-serif;
+      --font-body: 'Watertown Bold', 'Arial Narrow', 'Impact', sans-serif;
+
+      font-family: var(--font-body);
+      font-weight: 700;
+      background: var(--bg-black);
+      border: 1.5px solid var(--border-orange);
+      border-radius: 0px;
+      padding: 22px 0;
+      color: var(--text-white);
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .arw-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 24px 16px 24px;
+      border-bottom: 1.5px solid var(--border-orange-soft);
+      margin-bottom: 18px;
+    }
+
+    .arw-kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-white);
+      margin: 0 0 4px 0;
+    }
+
+    .arw-title {
+      font-family: var(--font-title);
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 0;
+      color: var(--text-white);
+      line-height: 1.05;
+    }
+
+    .arw-rating-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-white);
+    }
+
+    .arw-stars {
+      color: var(--star-color);
+      letter-spacing: 2px;
+      font-size: 0.9rem;
+    }
+
+    .arw-meta-label {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+    }
+
+    .arw-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 0px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1.5px solid var(--border-orange);
+      color: var(--text-white);
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .arw-cta:hover {
+      background: var(--border-orange);
+      color: #000000;
+    }
+
+    .arw-marquee-wrapper {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+    }
+
+    .arw-track {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+      animation: arw-scroll var(--scroll-speed) linear infinite;
+      padding: 2px 0;
+    }
+
+    .arw-marquee-wrapper:hover .arw-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes arw-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .arw-card {
+      width: 320px;
+      flex-shrink: 0;
+      background: var(--card-black);
+      border: 1.5px solid var(--border-orange);
+      border-radius: 0px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .arw-card:hover {
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+
+    .arw-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(242, 125, 36, 0.35);
+    }
+
+    .arw-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .arw-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 0px;
+      object-fit: cover;
+      background: rgba(242, 125, 36, 0.16);
+      border: 1.5px solid var(--border-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-title);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text-white);
+      flex-shrink: 0;
+    }
+
+    .arw-name {
+      font-family: var(--font-title);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-white);
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    .arw-time {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 2px 0 0 0;
+    }
+
+    .arw-text {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-body);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .arw-footer-note {
+      padding: 12px 24px 0 24px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-body);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .arw-header { padding: 0 14px 14px 14px; }
+      .arw-footer-note { padding: 12px 14px 0 14px; }
+      .arw-card { width: 270px; padding: 14px; }
+    }
+  </style>
+
+  <div class="arw-header">
+    <div>
+      <p class="arw-kicker">Guest Reviews · Google</p>
+      <h3 class="arw-title">Achari Bristol</h3>
+      <div class="arw-rating-row">
+        <span id="arw-avg-rating">4.9</span>
+        <span class="arw-stars">★★★★★</span>
+        <span id="arw-total-count" class="arw-meta-label">(Verified Reviews)</span>
+      </div>
+    </div>
+
+    <a id="arw-review-link" href="https://search.google.com/local/writereview?placeid=ChIJQ61gP92NcUgRVWHM8j876xk" target="_blank" rel="noopener noreferrer" class="arw-cta">Write a Review ↗
+    </a>
+  </div>
+
+  <div class="arw-marquee-wrapper">
+    <div class="arw-track" id="arw-track"></div>
+  </div>
+
+  <div class="arw-footer-note">
+    <span>44 Cotham Hill, Bristol, BS6 6LA</span>
+    <span id="arw-status">Loading Google Reviews...</span>
+  </div>
+
+  <script>
+    document.addEventListener("click", function (e) {
+      const btn = e.target.closest(".arw-cta");
+      if (!btn) return;
+
+      const url = btn.getAttribute("href") || "https://search.google.com/local/writereview?placeid=ChIJQ61gP92NcUgRVWHM8j876xk";
+      e.preventDefault();
+
+      window.parent.postMessage(
+        {
+          type: "OPEN_REVIEW_URL",
+          url: url
+        },
+        "*"
+      );
+    });
+
+    (function () {
+      const CONFIG = {
+        GOOGLE_API_KEY: 'AIzaSyBKiv-3g0lFZXs4P1Es9PXgDYmoIG-no6E',
+        PLACE_ID: 'ChIJQ61gP92NcUgRVWHM8j876xk',
+        MIN_RATING: 4,
+        CACHE_MINUTES: 60
+      };
+
+      const FALLBACK_REVIEWS = [
+        {
+          author: 'Bristol Diner',
+          rating: 5,
+          time: '2 Weeks Ago',
+          text: 'Honestly one of the best curry houses in Bristol. We have been coming here as a group for every social. Service is amazing and the food tastes fresh and home cooked.'
+        },
+        {
+          author: 'Cotham Regular',
+          rating: 5,
+          time: '3 Weeks Ago',
+          text: 'Every dish has its own unique touch to it and the taste is fresh and authentic. Walked out with a smile on my face and a full stomach.'
+        },
+        {
+          author: 'Local Food Guide',
+          rating: 5,
+          time: '1 Month Ago',
+          text: 'The Nali Gosht and Gobi Manchurian are unreal. Sharp spicing and brilliant value for money on Cotham Hill.'
+        },
+        {
+          author: 'Clifton Guest',
+          rating: 5,
+          time: '1 Month Ago',
+          text: 'Tikka masala was spot on, really aromatic. Our server was lovely and kept an eye on things without hovering. Will definitely be back.'
+        },
+        {
+          author: 'A. Rahman',
+          rating: 5,
+          time: '2 Months Ago',
+          text: 'They read my note for the birthday order, which was a really nice touch. Everything arrived piping hot and full of flavour.'
+        }
+      ];
+
+      const trackEl = document.getElementById('arw-track');
+      const avgEl = document.getElementById('arw-avg-rating');
+      const countEl = document.getElementById('arw-total-count');
+      const linkEl = document.getElementById('arw-review-link');
+      const statusEl = document.getElementById('arw-status');
+
+      function setReviewLink(placeId) {
+        if (!placeId) return;
+        linkEl.href = 'https://search.google.com/local/writereview?placeid=' + encodeURIComponent(placeId);
+      }
+
+      setReviewLink(CONFIG.PLACE_ID);
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderReviews(data) {
+        if (data.placeId) setReviewLink(data.placeId);
+        if (data.rating) avgEl.textContent = Number(data.rating).toFixed(1);
+        if (data.userRatingCount) {
+          countEl.textContent = '(' + Number(data.userRatingCount).toLocaleString() + ' Google Reviews)';
+        }
+
+        const filtered = (data.reviews || FALLBACK_REVIEWS).filter(function (r) {
+          return r.rating >= CONFIG.MIN_RATING;
+        });
+        const list = filtered.length ? filtered : FALLBACK_REVIEWS;
+        const loopItems = list.concat(list);
+
+        trackEl.innerHTML = loopItems.map(function (rev) {
+          const stars = '★'.repeat(rev.rating) + '☆'.repeat(5 - rev.rating);
+          const initials = rev.author.split(' ').map(function (n) { return n[0]; }).join('').slice(0, 2).toUpperCase();
+          const avatarHtml = rev.photo
+            ? '<img class="arw-avatar" src="' + escapeHtml(rev.photo) + '" alt="' + escapeHtml(rev.author) + '" loading="lazy" referrerpolicy="no-referrer">'
+            : '<div class="arw-avatar">' + escapeHtml(initials) + '</div>';
+
+          return (
+            '<article class="arw-card">' +
+              '<div>' +
+                '<div class="arw-card-top">' +
+                  '<div class="arw-author">' +
+                    avatarHtml +
+                    '<div>' +
+                      '<p class="arw-name">' + escapeHtml(rev.author) + '</p>' +
+                      '<p class="arw-time">' + escapeHtml(rev.time) + '</p>' +
+                    '</div>' +
+                  '</div>' +
+                  '<span class="arw-stars" aria-label="' + rev.rating + ' out of 5 stars">' + stars + '</span>' +
+                '</div>' +
+                '<p class="arw-text" style="margin-top:12px;">"' + escapeHtml(rev.text) + '"</p>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function loadGoogleMaps(apiKey) {
+        return new Promise(function (resolve, reject) {
+          if (window.google && window.google.maps && typeof window.google.maps.importLibrary === 'function') {
+            resolve();
+            return;
+          }
+
+          var callbackName = '__arwMapsReady_' + Date.now();
+          window[callbackName] = function () {
+            try { delete window[callbackName]; } catch (e) {}
+            if (window.google && window.google.maps && typeof window.google.maps.importLibrary === 'function') {
+              resolve();
+            } else {
+              reject(new Error('Maps SDK loaded without importLibrary'));
+            }
+          };
+
+          var script = document.createElement('script');
+          script.src =
+            'https://maps.googleapis.com/maps/api/js?key=' +
+            encodeURIComponent(apiKey) +
+            '&libraries=places&loading=async&v=weekly&callback=' +
+            callbackName;
+          script.async = true;
+          script.onerror = function () {
+            try { delete window[callbackName]; } catch (e) {}
+            reject(new Error('Failed to load Google Maps script'));
+          };
+          document.head.appendChild(script);
+        });
+      }
+
+      async function loadFreshGoogleReviews() {
+        renderReviews({ reviews: FALLBACK_REVIEWS });
+
+        var cacheKey = 'achari_live_reviews_v7_' + CONFIG.PLACE_ID;
+        try {
+          var cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+          if (cached && Date.now() - cached.timestamp < CONFIG.CACHE_MINUTES * 60 * 1000) {
+            renderReviews(cached.payload);
+            statusEl.textContent = 'Live Google Reviews · Hover to Pause';
+            return;
+          }
+        } catch (_) {}
+
+        try {
+          await loadGoogleMaps(CONFIG.GOOGLE_API_KEY);
+          var placesLib = await google.maps.importLibrary('places');
+          var Place = placesLib.Place;
+
+          var place = new Place({ id: CONFIG.PLACE_ID });
+          await place.fetchFields({
+            fields: ['displayName', 'rating', 'userRatingCount', 'reviews']
+          });
+
+          var formatted = {
+            placeId: CONFIG.PLACE_ID,
+            rating: place.rating,
+            userRatingCount: place.userRatingCount,
+            reviews: (place.reviews || []).map(function (r) {
+              return {
+                author: (r.authorAttribution && r.authorAttribution.displayName) || 'Google Reviewer',
+                photo: (r.authorAttribution && r.authorAttribution.photoURI) || '',
+                rating: r.rating || 5,
+                time: r.relativePublishTimeDescription || 'Recently',
+                text: r.text || ''
+              };
+            }).filter(function (r) {
+              return r.text.length > 0;
+            })
+          };
+
+          if (formatted.reviews.length > 0) {
+            localStorage.setItem(cacheKey, JSON.stringify({
+              timestamp: Date.now(),
+              payload: formatted
+            }));
+            renderReviews(formatted);
+            statusEl.textContent = 'Live Google Reviews · Hover to Pause';
+          } else {
+            statusEl.textContent = 'No Live Reviews Returned · Hover to Pause';
+          }
+        } catch (err) {
+          console.error('Google Places Error:', err);
+          statusEl.textContent = 'Curated Reviews · Hover to Pause';
+        }
+      }
+
+      loadFreshGoogleReviews();
+    })();
+  </script>
+</div>
